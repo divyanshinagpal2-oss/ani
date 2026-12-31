@@ -21,7 +21,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -102,9 +101,7 @@ body {
   margin-top: 18px;
 }
 
-.primary-btn:hover {
-  transform: translateY(-4px);
-}
+.primary-btn:hover { transform: translateY(-4px); }
 
 .section {
   padding: 75px 7%;
@@ -199,35 +196,6 @@ body {
 }
 
 .letter p { margin: 0 0 18px; }
-
-.music-box {
-  max-width: 450px;
-  margin: 35px auto;
-  text-align: center;
-  background: #fff;
-  padding: 22px;
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-}
-
-.music-box h3 {
-  font: 600 22px 'Playfair Display',serif;
-  color: #a95770;
-  margin: 0 0 12px;
-}
-
-audio { width: 100%; }
-
-.music-fallback {
-  display: none;
-  border: 0;
-  border-radius: 30px;
-  background: #c8758d;
-  color: white;
-  padding: 10px 20px;
-  margin-top: 12px;
-  cursor: pointer;
-}
 
 .wishlist-section {
   padding: 85px 5%;
@@ -361,57 +329,65 @@ audio { width: 100%; }
   margin-bottom: 28px;
 }
 
+/* Final screen, inspired by your screenshot */
 .final-card {
-  display: block;
-  max-width: 650px;
-  margin: 0 auto 80px;
+  display: none;
+  max-width: 1100px;
+  min-height: 850px;
+  margin: 35px auto 80px;
+  padding: 58px 55px 65px;
   background: #fffefa;
-  padding: 35px 30px 45px;
-  border: 2px solid #f0e2da;
-  box-shadow: var(--shadow);
+  border: 3px dashed #f0dcd5;
+  box-shadow: 0 10px 35px rgba(100,60,70,.05);
   position: relative;
 }
 
-.final-card::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 2px dashed #f0dfd8;
-  pointer-events: none;
+.final-card.visible {
+  display: block;
+  animation: finalReveal .9s ease both;
+}
+
+@keyframes finalReveal {
+  from { opacity: 0; transform: translateY(25px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .final-message {
   position: relative;
   z-index: 1;
-  font: italic 500 17px/1.85 'Playfair Display',serif;
-  color: #705a5a;
-  max-width: 540px;
-  margin: 12px auto 25px;
+  font: italic 600 clamp(20px,2.8vw,31px)/1.78 'Playfair Display',serif;
+  color: #765f5d;
+  max-width: 1000px;
+  margin: 8px auto 55px;
+  text-align: center;
 }
 
 .signature {
   position: relative;
   z-index: 1;
-  font: 600 34px 'Dancing Script',cursive;
+  font: 600 clamp(38px,5vw,58px) 'Dancing Script',cursive;
   color: #c58b9a;
-  margin: 25px 0 35px;
+  margin: 45px 0 65px;
+  text-align: center;
 }
 
 .photo-frame {
   position: relative;
   z-index: 1;
-  width: min(320px,85%);
+  width: min(570px,88%);
   margin: 0 auto;
-  padding: 10px 10px 14px;
+  padding: 12px 12px 16px;
   background: white;
   box-shadow: 0 12px 28px #6b4c4c22;
-  transform: rotate(-2deg);
+  transform: rotate(-1.5deg);
 }
 
 .photo-frame img {
   width: 100%;
-  height: 390px;
+  height: min(700px,68vw);
+  min-height: 420px;
   object-fit: cover;
+  object-position: center;
   display: block;
   background: #f1e2e4;
 }
@@ -419,9 +395,10 @@ audio { width: 100%; }
 .photo-caption {
   position: relative;
   z-index: 1;
-  font: italic 17px 'Playfair Display',serif;
+  font: italic 18px 'Playfair Display',serif;
   color: #b47c8a;
-  margin: 25px 0 0;
+  margin: 30px 0 0;
+  text-align: center;
 }
 
 footer {
@@ -449,8 +426,11 @@ footer {
   .section { padding: 55px 6%; }
   .note { margin: 45px auto; }
   .wishlist-card { padding: 40px 18px; }
-  .final-card { padding: 25px 15px 35px; }
-  .photo-frame img { height: 330px; }
+  .final-card { padding: 38px 18px 45px; min-height: auto; }
+  .final-message { font-size: 19px; line-height: 1.8; margin-bottom: 35px; }
+  .signature { margin: 35px 0 45px; }
+  .photo-frame { width: 92%; }
+  .photo-frame img { height: 430px; min-height: 0; }
 }
 
 @media(max-width:430px) {
@@ -488,27 +468,22 @@ footer {
       <img src="images/photo1.jpeg" alt="Our memory 1">
       <p>♡</p>
     </div>
-
     <div class="memory" style="--tilt:2deg">
-      <img src="images/photo2.jpeg" alt="Our memory 2">
+      <img src="images/photo2.png" alt="Our memory 2">
       <p>♡</p>
     </div>
-
     <div class="memory" style="--tilt:-1deg">
       <img src="images/photo3.jpeg" alt="Our memory 3">
       <p>♡</p>
     </div>
-
     <div class="memory" style="--tilt:2deg">
       <img src="images/photo4.jpeg" alt="Our memory 4">
       <p>♡</p>
     </div>
-
     <div class="memory" style="--tilt:-2deg">
       <img src="images/photo5.jpeg" alt="Our memory 5">
       <p>♡</p>
     </div>
-
     <div class="memory" style="--tilt:1deg">
       <img src="images/photo6.jpeg" alt="Our memory 6">
       <p>♡</p>
@@ -566,26 +541,11 @@ footer {
   </div>
 </section>
 
-<!-- MUSIC -->
-<section class="section">
-  <div class="music-box">
-    <h3>A little song for you 🎶</h3>
-    <p style="font-size:12px;color:#987d7d">
-      Our song, playing in the background ❤️
-    </p>
+<!-- Background music: no visible player or controls -->
+<audio id="backgroundMusic" autoplay loop preload="auto">
+  <source src="music/our-song.mp3" type="audio/mpeg">
+</audio>
 
-    <audio id="backgroundMusic" autoplay loop controls>
-      <source src="music/our-song.mp3" type="audio/mpeg">
-      Your browser does not support the audio element.
-    </audio>
-
-    <button class="music-fallback" id="musicButton" onclick="startMusic()">
-      ▶ Play our song
-    </button>
-  </div>
-</section>
-
-<!-- WISHLIST - INSPIRED BY YOUR SCREENSHOT -->
 <section class="wishlist-section">
   <div class="eyebrow">A very important request to the universe</div>
   <h2>Your 2027 wishlist ✨</h2>
@@ -608,7 +568,6 @@ footer {
   </div>
 </section>
 
-<!-- ENVELOPE AND FINAL PERSONAL MESSAGE -->
 <section class="envelope-section">
   <div class="eyebrow">One last little surprise</div>
   <h2>Open this when you're ready, Ani 💌</h2>
@@ -622,7 +581,7 @@ footer {
 
   <div class="envelope-caption">A little love, just for you ♡</div>
 
-  <div class="final-card">
+  <div class="final-card" id="finalCard">
     <div class="final-message">
       Ani, if I ever have to choose my favourite thing that happened to me at KD, it would be meeting you. You make more of a difference in people's lives than you probably realise. Thank you for being my constant, my comfort person and my favourite part of office life. Here's to more food, more gossip, more celebrations, more madness and a lifetime of memories together. I love you loads. ❤️🔵
     </div>
@@ -636,7 +595,7 @@ footer {
         onerror="this.style.display='none'; document.getElementById('photoError').style.display='block';"
       >
       <div id="photoError" style="display:none;padding:40px 10px;color:#a36b7c;font-family:'Playfair Display',serif;">
-        Please check that ani-final.jpg is inside the images folder.
+        Please check that ani-final.jpeg is inside the images folder.
       </div>
     </div>
 
@@ -652,43 +611,52 @@ footer {
 
 <script>
 const music = document.getElementById('backgroundMusic');
-const musicButton = document.getElementById('musicButton');
 
-// Try to start music automatically when the website opens.
-// Some browsers require the visitor to interact before allowing sound.
-window.addEventListener('load', function () {
-  music.volume = 0.65;
+// Try audible autoplay as soon as the page loads.
+// Browsers may block sound until the visitor interacts.
+async function tryStartMusic() {
+  if (!music) return;
 
-  const playAttempt = music.play();
-
-  if (playAttempt !== undefined) {
-    playAttempt
-      .then(() => {
-        musicButton.style.display = 'none';
-      })
-      .catch(() => {
-        musicButton.style.display = 'inline-block';
-      });
+  try {
+    music.muted = false;
+    await music.play();
+  } catch (error) {
+    // Audible autoplay was blocked by browser policy.
   }
-});
-
-function startMusic() {
-  music.play()
-    .then(() => {
-      musicButton.style.display = 'none';
-    })
-    .catch(() => {
-      musicButton.textContent = 'Please tap play on the music player';
-    });
 }
+
+window.addEventListener('load', tryStartMusic);
+
+// Start music on the visitor's first interaction if autoplay was blocked.
+// No music button or player is shown on the website.
+function startMusicAfterInteraction() {
+  if (!music || !music.paused) return;
+  music.muted = false;
+  music.play().catch(() => {});
+}
+
+document.addEventListener('pointerdown', startMusicAfterInteraction, { once: true });
+document.addEventListener('keydown', startMusicAfterInteraction, { once: true });
 
 function openEnvelope() {
   const envelope = document.getElementById('envelope');
+  const finalCard = document.getElementById('finalCard');
 
   if (envelope.classList.contains('open')) return;
 
   envelope.classList.add('open');
   createHearts();
+
+  setTimeout(() => {
+    finalCard.classList.add('visible');
+
+    setTimeout(() => {
+      finalCard.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 100);
+  }, 650);
 }
 
 function createHearts() {
