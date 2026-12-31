@@ -7,17 +7,17 @@
 <title>Happy New Year, Ani! ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #e9a8b8;
-  --dark-pink: #c8758d;
-  --cream: #fff8ef;
-  --paper: #fffdf8;
-  --brown: #624b4b;
+  --pink: #e9b5c0;
+  --dark-pink: #b87587;
+  --cream: #fffaf6;
+  --paper: #fffefa;
+  --brown: #654c50;
   --muted: #987d7d;
-  --shadow: 0 18px 45px rgba(100, 60, 70, .13);
+  --shadow: 0 15px 40px rgba(100,60,70,.12);
 }
 
 * { box-sizing: border-box; }
@@ -28,14 +28,12 @@ body {
   margin: 0;
   color: var(--brown);
   background:
-    radial-gradient(circle at 10% 10%, #f9dce4 0, transparent 25%),
-    radial-gradient(circle at 90% 40%, #f8e7d6 0, transparent 25%),
-    #fff8f1;
+    radial-gradient(circle at 10% 10%, #f9e5e8 0, transparent 25%),
+    radial-gradient(circle at 90% 40%, #f8eee5 0, transparent 25%),
+    #fffaf6;
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
-
-button { font: inherit; }
 
 .hero {
   min-height: 92vh;
@@ -53,7 +51,7 @@ button { font: inherit; }
   content: "♡";
   position: absolute;
   font-size: 150px;
-  color: rgba(210, 130, 150, .13);
+  color: rgba(210,130,150,.13);
   animation: float 5s ease-in-out infinite;
 }
 .hero::before { left: 7%; top: 15%; }
@@ -73,7 +71,7 @@ button { font: inherit; }
 }
 
 .hero h1 {
-  font: 600 clamp(48px, 9vw, 100px)/1.08 'Playfair Display', serif;
+  font: 600 clamp(48px,9vw,100px)/1.08 'Playfair Display',serif;
   margin: 20px 0 12px;
   color: #a95770;
   text-shadow: 3px 5px 0 #f5d6df;
@@ -106,7 +104,6 @@ button { font: inherit; }
 
 .primary-btn:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 25px #dca4b499;
 }
 
 .section {
@@ -121,7 +118,7 @@ button { font: inherit; }
 }
 
 .section-heading h2 {
-  font: 600 clamp(32px, 5vw, 48px) 'Playfair Display', serif;
+  font: 600 clamp(32px,5vw,48px) 'Playfair Display',serif;
   color: #a95770;
   margin: 10px 0;
 }
@@ -133,9 +130,8 @@ button { font: inherit; }
 
 .memory-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 25px;
-  perspective: 1000px;
 }
 
 .memory {
@@ -162,7 +158,7 @@ button { font: inherit; }
 
 .memory p {
   text-align: center;
-  font: italic 16px 'Playfair Display', serif;
+  font: italic 16px 'Playfair Display',serif;
   margin: 16px 0 0;
   color: #8d6370;
 }
@@ -171,7 +167,7 @@ button { font: inherit; }
   max-width: 760px;
   margin: 65px auto;
   background: #fffdf8;
-  padding: clamp(25px, 5vw, 55px);
+  padding: clamp(25px,5vw,55px);
   box-shadow: var(--shadow);
   border: 1px solid #f5e8e1;
   position: relative;
@@ -191,7 +187,7 @@ button { font: inherit; }
 
 .note h2 {
   text-align: center;
-  font: 600 35px 'Playfair Display', serif;
+  font: 600 35px 'Playfair Display',serif;
   color: #ad6078;
   margin: 0 0 25px;
 }
@@ -200,7 +196,6 @@ button { font: inherit; }
   font-size: 14px;
   line-height: 2;
   color: #705a5a;
-  white-space: normal;
 }
 
 .letter p { margin: 0 0 18px; }
@@ -216,71 +211,93 @@ button { font: inherit; }
 }
 
 .music-box h3 {
-  font: 600 22px 'Playfair Display', serif;
+  font: 600 22px 'Playfair Display',serif;
   color: #a95770;
   margin: 0 0 12px;
 }
 
 audio { width: 100%; }
 
-.wishlist {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  max-width: 750px;
-  margin: auto;
+.music-fallback {
+  display: none;
+  border: 0;
+  border-radius: 30px;
+  background: #c8758d;
+  color: white;
+  padding: 10px 20px;
+  margin-top: 12px;
+  cursor: pointer;
 }
 
-.wish {
-  background: #fff;
-  padding: 22px;
-  border-radius: 14px;
-  box-shadow: 0 8px 25px #8e647015;
+.wishlist-section {
+  padding: 85px 5%;
   text-align: center;
-  transform: translateZ(0);
-  transition: .25s;
 }
 
-.wish:hover { transform: translateY(-5px) rotate(-1deg); }
-
-.wish span {
-  font-size: 25px;
-  display: block;
-  margin-bottom: 8px;
+.wishlist-section h2 {
+  font: 600 clamp(38px,6vw,65px) 'Playfair Display',serif;
+  margin: 22px 0 55px;
+  color: #654c50;
 }
 
-.wish p {
-  margin: 0;
-  font-size: 13px;
-  color: #80696b;
-  line-height: 1.6;
+.wishlist-card {
+  max-width: 1180px;
+  margin: auto;
+  padding: 65px 35px;
+  border-radius: 18px;
+  border: 2px solid #f1dfe0;
+  background:
+    radial-gradient(circle at 15% 20%, #f6e1e5, transparent 45%),
+    linear-gradient(120deg,#f8e9e9,#fff9f3);
+  box-shadow: var(--shadow);
+}
+
+.wishlist-card p {
+  font: italic 500 clamp(19px,2.6vw,30px)/1.65 'Playfair Display',serif;
+  margin: 12px 0;
+}
+
+.wishlist-card .big-wish {
+  font-size: clamp(25px,3.6vw,42px);
+  color: #a36b7c;
+  margin: 45px 0 25px;
+}
+
+.wishlist-card .ps {
+  font-size: clamp(17px,2.5vw,28px);
+  margin-top: 30px;
 }
 
 .envelope-section {
   text-align: center;
-  padding: 85px 20px 110px;
+  padding: 85px 20px 40px;
 }
 
 .envelope-section h2 {
-  font: 600 40px 'Playfair Display', serif;
-  color: #a95770;
+  font: 600 clamp(30px,5vw,44px) 'Playfair Display',serif;
+  color: #654c50;
+  margin-bottom: 12px;
+}
+
+.envelope-section > p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .envelope {
-  width: min(330px, 85vw);
+  width: min(310px,82vw);
   height: 205px;
   position: relative;
-  margin: 65px auto 25px;
+  margin: 55px auto 20px;
   cursor: pointer;
-  perspective: 900px;
   filter: drop-shadow(0 15px 20px #a36b7a35);
 }
 
 .envelope-base {
   position: absolute;
   inset: 0;
-  background: #e8a8b8;
-  border-radius: 5px;
+  background: #e8c7ce;
+  border-radius: 3px;
   overflow: hidden;
 }
 
@@ -288,16 +305,16 @@ audio { width: 100%; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, transparent 49%, #d88fa3 50%);
-  clip-path: polygon(0 0, 100% 0, 50% 75%);
+  background: #dba8b5;
+  clip-path: polygon(0 0,100% 0,50% 75%);
 }
 
 .envelope-base::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #f1bdc9;
-  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+  background: #edcdd4;
+  clip-path: polygon(0 100%,50% 43%,100% 100%);
 }
 
 .envelope-flap {
@@ -306,8 +323,8 @@ audio { width: 100%; }
   left: 0;
   width: 100%;
   height: 110px;
-  background: #d88fa3;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: #dba8b5;
+  clip-path: polygon(0 0,100% 0,50% 100%);
   transform-origin: top;
   transition: transform .8s ease;
   z-index: 4;
@@ -326,36 +343,7 @@ audio { width: 100%; }
   display: grid;
   place-items: center;
   font-size: 21px;
-  box-shadow: 0 4px 10px #7b435333;
   transition: .5s;
-}
-
-.letter-card {
-  position: absolute;
-  width: 88%;
-  height: 180px;
-  left: 6%;
-  bottom: 5px;
-  background: #fffdf8;
-  z-index: 2;
-  padding: 20px;
-  text-align: center;
-  transition: transform 1s ease .25s;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-
-.letter-card strong {
-  font: 600 24px 'Playfair Display', serif;
-  color: #ae6078;
-}
-
-.letter-card small {
-  color: #a18484;
-  margin-top: 8px;
 }
 
 .envelope.open .envelope-flap {
@@ -363,50 +351,84 @@ audio { width: 100%; }
   z-index: 1;
 }
 
-.envelope.open .letter-card {
-  transform: translateY(-145px);
-}
-
 .envelope.open .seal {
   opacity: 0;
   transform: scale(.3);
 }
 
-.final-photo {
-  display: none;
-  max-width: 340px;
-  margin: 40px auto 0;
-  background: white;
-  padding: 12px 12px 35px;
-  box-shadow: var(--shadow);
-  transform: rotate(-2deg);
-  animation: reveal .8s ease both;
+.envelope-caption {
+  color: #80696b;
+  margin-bottom: 28px;
 }
 
-.final-photo img {
+.final-card {
+  display: block;
+  max-width: 650px;
+  margin: 0 auto 80px;
+  background: #fffefa;
+  padding: 35px 30px 45px;
+  border: 2px solid #f0e2da;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.final-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px dashed #f0dfd8;
+  pointer-events: none;
+}
+
+.final-message {
+  position: relative;
+  z-index: 1;
+  font: italic 500 17px/1.85 'Playfair Display',serif;
+  color: #705a5a;
+  max-width: 540px;
+  margin: 12px auto 25px;
+}
+
+.signature {
+  position: relative;
+  z-index: 1;
+  font: 600 34px 'Dancing Script',cursive;
+  color: #c58b9a;
+  margin: 25px 0 35px;
+}
+
+.photo-frame {
+  position: relative;
+  z-index: 1;
+  width: min(320px,85%);
+  margin: 0 auto;
+  padding: 10px 10px 14px;
+  background: white;
+  box-shadow: 0 12px 28px #6b4c4c22;
+  transform: rotate(-2deg);
+}
+
+.photo-frame img {
   width: 100%;
-  max-height: 400px;
+  height: 390px;
   object-fit: cover;
   display: block;
+  background: #f1e2e4;
 }
 
-.final-photo p {
-  font: italic 18px 'Playfair Display', serif;
-  text-align: center;
-  color: #a95770;
-  margin: 15px 0 0;
-}
-
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(35px) rotate(-5deg); }
-  to { opacity: 1; transform: translateY(0) rotate(-2deg); }
+.photo-caption {
+  position: relative;
+  z-index: 1;
+  font: italic 17px 'Playfair Display',serif;
+  color: #b47c8a;
+  margin: 25px 0 0;
 }
 
 footer {
   padding: 35px 20px;
   text-align: center;
   color: #a88787;
-  font: italic 16px 'Playfair Display', serif;
+  font: italic 16px 'Playfair Display',serif;
 }
 
 .heart {
@@ -421,16 +443,17 @@ footer {
   100% { opacity: 0; transform: translateY(-180px) scale(1.5) rotate(25deg); }
 }
 
-@media(max-width: 700px) {
-  .memory-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+@media(max-width:700px) {
+  .memory-grid { grid-template-columns: repeat(2,1fr); gap: 15px; }
   .memory img { height: 180px; }
-  .wishlist { grid-template-columns: 1fr; }
   .section { padding: 55px 6%; }
   .note { margin: 45px auto; }
+  .wishlist-card { padding: 40px 18px; }
+  .final-card { padding: 25px 15px 35px; }
+  .photo-frame img { height: 330px; }
 }
 
-@media(max-width: 430px) {
-  .memory-grid { grid-template-columns: 1fr 1fr; }
+@media(max-width:430px) {
   .memory img { height: 145px; }
   .memory { padding: 8px 8px 15px; }
   .memory p { font-size: 13px; }
@@ -447,7 +470,8 @@ footer {
     New year, new memories, same crazy us.
     Here's a little corner of the internet just for you. ❤️
   </p>
-  <button class="primary-btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+  <button class="primary-btn"
+    onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
     Open our little scrapbook ↓
   </button>
 </header>
@@ -461,28 +485,33 @@ footer {
 
   <div class="memory-grid">
     <div class="memory" style="--tilt:-2deg">
-      <img src="images/photo1.jpg" alt="Our memory 1">
-      <p>One of those days ♡</p>
+      <img src="images/photo1.jpeg" alt="Our memory 1">
+      <p>♡</p>
     </div>
+
     <div class="memory" style="--tilt:2deg">
-      <img src="images/photo2.jpg" alt="Our memory 2">
-      <p>Always a good time</p>
+      <img src="images/photo2.jpeg" alt="Our memory 2">
+      <p>♡</p>
     </div>
+
     <div class="memory" style="--tilt:-1deg">
-      <img src="images/photo3.jpg" alt="Our memory 3">
-      <p>My favourite people</p>
+      <img src="images/photo3.jpeg" alt="Our memory 3">
+      <p>♡</p>
     </div>
+
     <div class="memory" style="--tilt:2deg">
-      <img src="images/photo4.jpg" alt="Our memory 4">
-      <p>Random but special</p>
+      <img src="images/photo4.jpeg" alt="Our memory 4">
+      <p>♡</p>
     </div>
+
     <div class="memory" style="--tilt:-2deg">
-      <img src="images/photo5.jpg" alt="Our memory 5">
-      <p>More moments like this</p>
+      <img src="images/photo5.jpeg" alt="Our memory 5">
+      <p>♡</p>
     </div>
+
     <div class="memory" style="--tilt:1deg">
-      <img src="images/photo6.jpg" alt="Our memory 6">
-      <p>And many more to come</p>
+      <img src="images/photo6.jpeg" alt="Our memory 6">
+      <p>♡</p>
     </div>
   </div>
 </section>
@@ -492,7 +521,6 @@ footer {
     <h2>To my Ani ❤️</h2>
 
     <div class="letter">
-
       <p>Happy New Yearrrrr! ❤️</p>
 
       <p>
@@ -534,71 +562,85 @@ footer {
       <p>
         I'm really, really glad I found you. Here's to more years of this friendship. Love youuu! ❤️
       </p>
-
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="section-heading">
-    <div class="eyebrow">A little wish list</div>
-    <h2>Things I wish for you in 2027 ✨</h2>
-    <p>Because you deserve all the lovely things.</p>
-  </div>
-
-  <div class="wishlist">
-    <div class="wish">
-      <span>💗</span>
-      <p>A year full of love, laughter and people who value you.</p>
-    </div>
-    <div class="wish">
-      <span>🥂</span>
-      <p>More celebrations, coffee dates and random plans together.</p>
-    </div>
-    <div class="wish">
-      <span>🌷</span>
-      <p>Good health, peace of mind and endless happiness.</p>
-    </div>
-    <div class="wish">
-      <span>💍</span>
-      <p>A handsome, rich and caring man. I am serious about this one. 😂</p>
-    </div>
-  </div>
-</section>
-
+<!-- MUSIC -->
 <section class="section">
   <div class="music-box">
     <h3>A little song for you 🎶</h3>
-    <p style="font-size:12px;color:#987d7d">Play this while you explore our memories.</p>
-    <audio controls loop>
+    <p style="font-size:12px;color:#987d7d">
+      Our song, playing in the background ❤️
+    </p>
+
+    <audio id="backgroundMusic" autoplay loop controls>
       <source src="music/our-song.mp3" type="audio/mpeg">
       Your browser does not support the audio element.
     </audio>
+
+    <button class="music-fallback" id="musicButton" onclick="startMusic()">
+      ▶ Play our song
+    </button>
   </div>
 </section>
 
+<!-- WISHLIST - INSPIRED BY YOUR SCREENSHOT -->
+<section class="wishlist-section">
+  <div class="eyebrow">A very important request to the universe</div>
+  <h2>Your 2027 wishlist ✨</h2>
+
+  <div class="wishlist-card">
+    <p>Endless happiness and good health.</p>
+    <p>Success that makes you proud of yourself.</p>
+    <p>Lots of money, because why not. 💸</p>
+    <p>More laughter, lovely memories and peaceful days.</p>
+
+    <p class="big-wish">
+      And a rich, handsome, caring husband —<br>
+      because you deserve the absolute best! 😂❤️
+    </p>
+
+    <p class="ps">
+      P.S. We are already practising our wedding dance moves.
+      You have been warned. 💃
+    </p>
+  </div>
+</section>
+
+<!-- ENVELOPE AND FINAL PERSONAL MESSAGE -->
 <section class="envelope-section">
   <div class="eyebrow">One last little surprise</div>
-  <h2>Open this, Ani ♡</h2>
-  <p style="color:#987d7d;font-size:14px">There's something waiting for you inside.</p>
+  <h2>Open this when you're ready, Ani 💌</h2>
+  <p>There's one last little message waiting for you.</p>
 
   <div class="envelope" id="envelope" onclick="openEnvelope()">
     <div class="envelope-base"></div>
-    <div class="letter-card">
-      <strong>For my Ani ❤️</strong>
-      <small>One last thing...</small>
-    </div>
     <div class="envelope-flap"></div>
     <div class="seal">♡</div>
   </div>
 
-  <p id="envelope-hint" style="font-size:12px;color:#a88787">
-    Tap the envelope to open it
-  </p>
+  <div class="envelope-caption">A little love, just for you ♡</div>
 
-  <div class="final-photo" id="finalPhoto">
-    <img src="images/ani-final.jpg" alt="Ani ❤️">
-    <p>My favourite HR, my favourite human. Love you! ❤️</p>
+  <div class="final-card">
+    <div class="final-message">
+      Ani, if I ever have to choose my favourite thing that happened to me at KD, it would be meeting you. You make more of a difference in people's lives than you probably realise. Thank you for being my constant, my comfort person and my favourite part of office life. Here's to more food, more gossip, more celebrations, more madness and a lifetime of memories together. I love you loads. ❤️🔵
+    </div>
+
+    <div class="signature">Always your person ♡</div>
+
+    <div class="photo-frame">
+      <img
+        src="images/ani-final.jpeg"
+        alt="Ani's special photo"
+        onerror="this.style.display='none'; document.getElementById('photoError').style.display='block';"
+      >
+      <div id="photoError" style="display:none;padding:40px 10px;color:#a36b7c;font-family:'Playfair Display',serif;">
+        Please check that ani-final.jpg is inside the images folder.
+      </div>
+    </div>
+
+    <div class="photo-caption">My favourite human. ❤️</div>
   </div>
 </section>
 
@@ -609,25 +651,44 @@ footer {
 </footer>
 
 <script>
-let envelopeOpened = false;
+const music = document.getElementById('backgroundMusic');
+const musicButton = document.getElementById('musicButton');
+
+// Try to start music automatically when the website opens.
+// Some browsers require the visitor to interact before allowing sound.
+window.addEventListener('load', function () {
+  music.volume = 0.65;
+
+  const playAttempt = music.play();
+
+  if (playAttempt !== undefined) {
+    playAttempt
+      .then(() => {
+        musicButton.style.display = 'none';
+      })
+      .catch(() => {
+        musicButton.style.display = 'inline-block';
+      });
+  }
+});
+
+function startMusic() {
+  music.play()
+    .then(() => {
+      musicButton.style.display = 'none';
+    })
+    .catch(() => {
+      musicButton.textContent = 'Please tap play on the music player';
+    });
+}
 
 function openEnvelope() {
-  if (envelopeOpened) return;
-
-  envelopeOpened = true;
-
   const envelope = document.getElementById('envelope');
-  const hint = document.getElementById('envelope-hint');
-  const photo = document.getElementById('finalPhoto');
+
+  if (envelope.classList.contains('open')) return;
 
   envelope.classList.add('open');
-  hint.textContent = "A little surprise, just for you ❤️";
-
-  setTimeout(() => {
-    photo.style.display = 'block';
-    photo.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    createHearts();
-  }, 1100);
+  createHearts();
 }
 
 function createHearts() {
@@ -637,7 +698,9 @@ function createHearts() {
     setTimeout(() => {
       const heart = document.createElement('div');
       heart.className = 'heart';
-      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
       heart.style.left = Math.random() * 100 + 'vw';
       heart.style.top = (55 + Math.random() * 35) + 'vh';
       heart.style.fontSize = (15 + Math.random() * 22) + 'px';
